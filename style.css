@@ -1,31 +1,578 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
 
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box; 
-    font-family: 'Montserrat', sans-serif;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
 }
 
 body {
-    background-color: #dddddd;
+    background-color: #fff;
+    color: #333;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 20px;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    background: linear-gradient(135deg, #d8ecf2 0%, #fdfdfd 100%);
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding-top: 120px;
+}
+
+.badge {
+    background-color: #add8e6;
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.cabecalho_home {
+    font-size: 3.8rem;
+    line-height: 1.1;
+    margin: 25px 0;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: #1a1a1a;
+    max-width: 700px;
+}
+
+p.conteudo {
+    color: #888;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    background-color: white;
+    color: #5bbad5;
+    padding: 18px 35px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 50px;
+    text-transform: uppercase;
+}
+
+.status {
+    display: flex;
+    gap: 50px;
+}
+
+.status-nota {
+    font-size: 1.8rem;
+    color: #5bbad5;
+    font-weight: 800;
+}
+
+.status-item span {
+    display: block;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    color: #999;
+    font-weight: 700;
+}
+
+/* --- SEÇÃO DESAFIOS --- */
+.desafios {
+    background-color: #deeaf3;
+    text-align: center;
+}
+
+.cabecalho_desafios h1 {
+    font-size: 2.2rem;
+    color: #2c4a73;
+    margin-bottom: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 60px;
+}
+
+.card-item {
+    background: rgba(255, 255, 255, 0.4);
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: left;
+}
+
+.card-item h3 {
+    text-transform: uppercase;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* --- SEÇÃO COMO FUNCIONA (NOVO AJUSTE LADO A LADO) --- */
+.como_funciona {
+    background-color: #f1eeee; /* Cor de fundo levemente cinza da imagem */
+    text-align: center;
+}
+
+.cabecalho_como_funciona h1 {
+    font-size: 2.2rem;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.cabecalho_como_funciona p.conteudo {
+    max-width: 100%;
+    font-size: 0.9rem;
+    color: #999;
+    margin-bottom: 60px;
+}
+
+/* Container flex para alinhar lista e imagem */
+.container_como_funciona {
+    display: flex;
+    align-items: center; /* Alinha verticalmente ao centro */
+    gap: 60px; /* Espaço entre a lista e a imagem */
+    text-align: left; /* Garante que o texto da lista fique à esquerda */
+}
+
+/* Estilo da Lista (Esquerda) */
+.lista_como_funciona {
+    flex: 1; /* Ocupa metade do espaço */
+}
+
+.lista_como_funciona ul {
+    list-style: none;
+}
+
+.item_como_funciona {
+    display: flex;
+    align-items: flex-start; /* Alinha o número no topo do texto */
+    gap: 20px; /* Espaço entre o número e o texto */
+    margin-bottom: 35px; /* Espaço entre os passos */
+}
+
+.item_como_funciona .numero {
+    background-color: #009cb9; /* Cor azul do círculo */
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; /* Faz o círculo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    flex-shrink: 0; /* Impede que o círculo amasse */
+}
+
+.item_como_funciona .texto_passo {
+    flex: 1;
+}
+
+.item_como_funciona .topico_item {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+}
+
+.item_como_funciona p.conteudo {
+    font-size: 0.9rem;
+    color: #666;
+    max-width: 100%;
+    margin-bottom: 0;
+    text-transform: none; /* Remove o uppercase herdado */
+}
+
+/* Estilo da Imagem (Direita) */
+.img_como_funciona {
+    flex: 1; /* Ocupa a outra metade */
+    position: relative;
+}
+
+.img_como_funciona img {
+    width: 100%;
+    height: auto;
+    border-radius: 25px; /* Bordas arredondadas da imagem */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Sombra suave */
+}
+
+/* --- SEÇÃO PLANOS (Ajuste Lado a Lado - Mantido) --- */
+.planos {
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.cabecalho_planos h2 {
+    font-size: 1rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 60px;
+}
+
+.planos .container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+}
+
+.box_padrao, .box_diferente {
+    flex: 1;
+    max-width: 360px;
+    padding: 60px 30px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    background: white;
+}
+
+/* Plano Profissional (Destaque Lilás) */
+.box_diferente {
+    border: 2px solid #7c4dff;
+    background-color: #f4f1ff; /* Fundo sutil da imagem */
+    transform: scale(1.02);
+}
+
+.plano_personalizado {
+    background: #7c4dff;
+    color: white;
+    font-size: 0.7rem;
+    padding: 6px 20px;
+    border-radius: 20px;
+    position: absolute;
+    top: 30px;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+.topico_box_padrao, .topico_box_diferente {
+    font-size: 2rem;
+    text-transform: uppercase;
+    margin-top: 15px;
+    font-weight: 700;
+}
+
+.conteudo_box_padrao, .conteudo_box_diferente {
+    font-size: 0.75rem;
+    color: #888;
+    text-transform: uppercase;
+    margin: 10px 0;
+}
+
+.valor {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-top: 20px;
+}
+
+.mes {
+    color: #999;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+/* Botões de Assinar */
+.btn_plano_padrao, .btn_plano_diferente {
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.btn_plano, .btn_diferente {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.btn_plano { background-color: #d2ecf1; color: #333; }
+.btn_diferente { background-color: #7c4dff; color: white; }
+
+/* Listas de Benefícios */
+.lista_planos { width: 100%; }
+.lista_planos ul { list-style: none; text-align: left; }
+
+.cont_lista {
+    margin: 15px 0;
+    font-size: 0.75rem;
+    color: #555;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+}
+
+.cont_lista::before {
+    content: "✓";
+    color: #4a6fff;
+    margin-right: 12px;
+    font-size: 1.1rem;
+    font-weight: 900;
+}
+
+.btn_diferente {
+    background-color: #7c4dff;
+    color: white;
+}
+
+/* --- RODAPÉ FINAL --- */
+.rodape {
+    background-color: #4a6fff;
+    color: white;
+    text-align: center;
+}
+
+.cabecalho_final h1 {
+    font-size: 2.5rem;
+    max-width: 800px;
+    margin: 0 auto 30px;
+}
+
+.botao_final {
+    background: white;
+    color: #4a6fff;
+    padding: 20px 45px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 800;
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+.lista_final ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.item_final {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+/* Responsividade Básica */
+@media (max-width: 992px) {
+    .planos .container, .cards, .container_como_funciona {
+        flex-direction: column;
+        grid-template-columns: 1fr;
+        align-items: center;
+        text-align: center;
+    }
+    .box_diferente { transform: scale(1); }
+    .cabecalho_home { font-size: 2.5rem; }
+    .item_como_funciona { flex-direction: column; align-items: center; }
+}
+
+/* Estilo da Navegação */
+header {
+    width: 100%;
+    padding: 15px 5%;
+    position: fixed;
+    top: 0;
+    background-color: white;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+#navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#nav_logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 45px;
+}
+
+.nome_empresa {
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: #1a1a1a;
+}
+
+#nav_list {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+#nav_list .nav-item a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+#nav_list .nav-item.active a, #nav_list .nav-item a:hover {
+    color: #5bbad5;
 }
 
 .btn-assinar {
-    color: #ffffff;
+    background-color: #777;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 20px;
     border: none;
-    display: flex;
-    justify-content: center;
-    background-color: #737373;
-    border-radius: 24px;
-    padding: 6px 14px;
-    font-weight: 600;
-    box-sizing: 0px 0px 10px 2px rgba(0, 0, 0, 0.1);
     cursor: pointer;
-    transition: background-color .3s ease;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 0.75rem;
+    transition: 0.3s;
 }
 
 .btn-assinar:hover {
+    background-color: #555;
+}
+
+#mobile_btn { display: none; }
+#mobile_menu { display: none; }
+
+/* --- SEÇÃO SOLUÇÃO (Baseada na Imagem 1) --- */
+.solucao {
+    background-color: #e3f2f6; /* Tom azul bem claro das imagens */
+    display: flex;
+    align-items: center;
+}
+
+.solucao .container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.solucao .celular img {
+    width: 100%;
+    max-width: 400px;
+    filter: drop-shadow(0 20px 50px rgba(0,0,0,0.15));
+}
+
+.pergunta_solucao h3 {
+    color: #009cb9;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.cabecalho_solucao h1 {
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.solucao .lista_item {
+    list-style: none;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    color: #444;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+}
+
+.solucao .lista_item::before {
+    content: "✓";
+    background-color: #009cb9;
     color: white;
-    background-color: #0097b2;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 15px;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+}
+
+/* --- SEÇÃO FUNCIONALIDADES (Baseada na Imagem 2) --- */
+.funcs_voce {
+    background: white;
+    text-align: center;
+}
+
+.cabecalho_funcionalidades h1 {
+    font-size: 2.2rem;
+    color: #2c4a73;
+    text-transform: uppercase;
+}
+
+#paragrafo_funcs {
+    color: #888;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+.card-item_segundo {
+    background: white;
+    padding: 40px 25px;
+    border-radius: 15px;
+    border: 2px solid #eef2f6;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.card-item_segundo:hover {
+    border-color: #009cb9;
+    transform: translateY(-5px);
+}
+
+.card-item_segundo h3 {
+    color: #1a1a1a;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    margin: 15px 0;
+}
+
+.card-item_segundo p {
+    color: #666;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+/* Ajuste fino para os ícones dos cards (ajuste as imagens no HTML depois) */
+.card-item_segundo img {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 10px;
 }
